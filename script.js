@@ -20,17 +20,17 @@ const $=id=>document.getElementById(id);
 
 // Home page: featured trees link into the gallery
 const feat=$('featured');
-if(feat){feat.innerHTML=['holly','juniper','maple-forest'].map(id=>{const t=TREES.find(x=>x.id===id);return `<a class="card" href="gallery.html#${t.id}"><img src="images/${t.id}-s.jpg" alt="${esc(t.n)} bonsai" loading="lazy"><div><h3>${esc(t.n)}</h3><p>${esc(t.s)}</p></div></a>`}).join('')}
+if(feat){feat.innerHTML=['holly','juniper','maple-forest'].map(id=>{const t=TREES.find(x=>x.id===id);return `<a class="card" href="gallery.html#${t.id}"><img src="${t.id}-s.jpg" alt="${esc(t.n)} bonsai" loading="lazy"><div><h3>${esc(t.n)}</h3><p>${esc(t.s)}</p></div></a>`}).join('')}
 
 // Gallery page
 const grid=$('grid'),dlg=$('dlg');
 if(grid&&dlg){
   let shown=TREES.slice(),cur=0;
-  const render=f=>{shown=f==='all'?TREES.slice():TREES.filter(t=>t.c===f);grid.innerHTML=shown.map((t,i)=>`<button class="card" data-i="${i}" aria-label="Open ${esc(t.n)}"><img src="images/${t.id}-s.jpg" alt="${esc(t.n)} bonsai" loading="lazy"><div><h3>${esc(t.n)}</h3><p>${esc(t.s)}</p></div></button>`).join('')};
+  const render=f=>{shown=f==='all'?TREES.slice():TREES.filter(t=>t.c===f);grid.innerHTML=shown.map((t,i)=>`<button class="card" data-i="${i}" aria-label="Open ${esc(t.n)}"><img src="${t.id}-s.jpg" alt="${esc(t.n)} bonsai" loading="lazy"><div><h3>${esc(t.n)}</h3><p>${esc(t.s)}</p></div></button>`).join('')};
   const setChip=f=>document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));
   render('all');
   document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{setChip(b.dataset.f);render(b.dataset.f)}));
-  const fill=()=>{const t=shown[cur];$('dimg').src=`images/${t.id}.jpg`;$('dimg').alt=`${t.n} bonsai`;$('dtag').textContent=t.s;$('dname').textContent=t.n;$('dlat').textContent=t.l;$('dnote').textContent=t.d;$('dcount').textContent=`${cur+1} of ${shown.length}`};
+  const fill=()=>{const t=shown[cur];$('dimg').src=`${t.id}.jpg`;$('dimg').alt=`${t.n} bonsai`;$('dtag').textContent=t.s;$('dname').textContent=t.n;$('dlat').textContent=t.l;$('dnote').textContent=t.d;$('dcount').textContent=`${cur+1} of ${shown.length}`};
   const openAt=i=>{cur=i;fill();if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}};
   const step=d=>{cur=(cur+d+shown.length)%shown.length;fill()};
   grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openAt(+c.dataset.i)});
