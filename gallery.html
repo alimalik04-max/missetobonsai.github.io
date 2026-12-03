@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery | Misseto Bonsai Club</title>
+<meta name="description" content="Bonsai trees grown by Misseto Bonsai Club members.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Misseto Bonsai Club home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="13" rx="15" ry="8" fill="#9bbb4f"/><ellipse cx="11" cy="20" rx="8" ry="4.5" fill="#7d9a3c"/><path d="M19 32c0-6-3-9 1-15M20 22c3-1 6-1 8-3" stroke="#f1eee6" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="8" y="31" width="24" height="5" rx="1.5" fill="#e2463b"/></svg>
+    Misseto Bonsai
+  </a>
+  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="gallery.html" aria-current="page">Gallery</a><a href="about.html">About</a><a href="meetings.html">Meetings</a><a href="learn.html">Learn</a><a href="contact.html">Contact</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+  <div class="ghead">
+    <div><h1>Members' trees</h1><p class="lead" style="margin-top:12px">Photographed at our latest show. Tap any tree for a closer look, then use the arrows or swipe to browse.</p></div>
+    <div class="chips" role="group" aria-label="Filter trees">
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="ever" aria-pressed="false">Evergreen</button>
+      <button class="chip" data-f="dec" aria-pressed="false">Deciduous</button>
+      <button class="chip" data-f="det" aria-pressed="false">Close-ups</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+<dialog id="dlg" aria-label="Tree details">
+  <div class="lb">
+    <img id="dimg" alt="">
+    <div class="info">
+      <span class="tag" id="dtag"></span>
+      <h3 id="dname"></h3>
+      <div class="lat" id="dlat"></div>
+      <p id="dnote" style="margin:0"></p>
+      <div class="nav2"><button class="btn" id="prev">← Previous</button><button class="btn" id="next">Next →</button></div>
+      <p class="note" id="dcount" style="margin:0"></p>
+    </div>
+  </div>
+  <button class="x" id="close" aria-label="Close">×</button>
+</dialog>
+</main>
+<footer><div class="wrap">
+  <div><b style="color:var(--ink)">Misseto Bonsai Club</b> · Mississauga and Etobicoke, Ontario · Since 1981</div>
+  <nav aria-label="Footer"><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="meetings.html">Meetings</a><a href="learn.html">Learn</a><a href="contact.html">Contact</a></nav>
+</div></footer>
+<script src="script.js"></script>
+</body>
+</html>
